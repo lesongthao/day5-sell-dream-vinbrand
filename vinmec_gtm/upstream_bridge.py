@@ -98,6 +98,7 @@ def load_upstream_evidence(project_root: Path) -> dict[str, Any]:
     d1 = _load_json(ws / "day1-skincare-playbook" / "data" / "cocoon" / "pipeline_contract.json")
     d2 = _load_json(ws / "day2-inside-the-agent" / "data" / "day2" / "day2_handoff_contract.json")
     d3 = _load_json(ws / "day3-branded-video-eval" / "data" / "day3" / "day3_eval_contract.json")
+    d3_rep = _load_json(ws / "day3-branded-video-eval" / "data" / "day3" / "eval_report.json") or {}
     d4 = _load_json(ws / "day4-self-correcting-pipeline" / "data" / "day4" / "day4_self_correct_contract.json")
 
     snap = copy.deepcopy(FALLBACK_DAY14_SNAPSHOT)
@@ -107,11 +108,12 @@ def load_upstream_evidence(project_root: Path) -> dict[str, Any]:
         mode = "LIVE_DAY1_TO_DAY4_CONTRACTS"
         snap["day1"], snap["day2"] = _extract_day12(d1, d2)
         cal = d3.get("calibration_gate", {})
+        s3 = d3_rep.get("summary_metrics", {})
         snap["day3"] = {
-            "benchmark_cases": int(d3.get("summary_metrics", {}).get("total_cases", 12)),
-            "judge_v2_kappa": float(cal.get("judge_v2_kappa", 1.0)),
-            "paired_bootstrap_p_value": float(cal.get("paired_bootstrap_p_value", 0.001)),
-            "tier_routing_saving_pct": float(d3.get("credit_economics", {}).get("saving_pct", 77.46)),
+            "benchmark_cases": int(s3.get("cases_total", d3.get("summary_metrics", {}).get("total_cases", 12))),
+            "judge_v2_kappa": float(cal.get("judge_v2_kappa", s3.get("judge_v2_kappa", 1.0))),
+            "paired_bootstrap_p_value": float(cal.get("paired_bootstrap_p_value", s3.get("bootstrap_p_value", 0.001))),
+            "tier_routing_saving_pct": float(s3.get("credit_saving_pct", d3.get("credit_economics", {}).get("saving_pct", 77.46))),
         }
         s4, cb4 = d4.get("summary_metrics", {}), d4.get("circuit_breaker_policy", {})
         snap["day4"] = {
@@ -120,7 +122,7 @@ def load_upstream_evidence(project_root: Path) -> dict[str, Any]:
             "zero_credit_repaired": int(s4.get("zero_credit_repaired", 5)),
             "hitl_escalated": int(s4.get("hitl_escalated", 1)),
             "total_repair_credits": float(s4.get("total_repair_credits", 105.0)),
-            "naive_rerun_credits": float(s4.get("naive_rerun_credits", 2512.0)),
+            "naive_rerun_credits": float(s4.get("naive_full_rerun_credits", s4.get("naive_rerun_credits", 2512.0))),
             "credit_saving_pct": float(s4.get("credit_saving_pct", 95.82)),
             "circuit_breaker_cap_credits": float(cb4.get("budget_cap_credits", 120.0)),
         }

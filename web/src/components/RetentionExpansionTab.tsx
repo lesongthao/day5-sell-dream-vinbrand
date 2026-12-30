@@ -35,7 +35,7 @@ export function RetentionExpansionTab({ report }: RetentionExpansionTabProps) {
                   <Badge color="teal" variant="light">
                     {loop.loop_id}
                   </Badge>
-                  <Badge variant="outline" color="gray" size="sm">
+                  <Badge variant="outline" color="gray" size="sm" tt="none" style={{ flexShrink: 0 }}>
                     {loop.cadence}
                   </Badge>
                 </Group>

@@ -3,10 +3,17 @@ import type { UnitCredits } from "../types";
 export const VND_PER_CREDIT = 120;
 export const AGENCY_UNIT_COST_VND = 1_850_000;
 
-export function formatNumberVi(value: number, maxFraction = 1): string {
+export function formatNumberVi(value: number, maxFraction = 1, minFraction = 0): string {
   return new Intl.NumberFormat("vi-VN", {
+    minimumFractionDigits: minFraction,
     maximumFractionDigits: maxFraction,
   }).format(value);
+}
+
+export function formatSourceModeVi(mode: string): string {
+  return mode === "LIVE_DAY1_TO_DAY4_CONTRACTS"
+    ? "Hợp đồng sống Day 1 đến Day 4"
+    : "Bản chụp chuẩn Day 1 đến Day 4";
 }
 
 export function formatVndMillion(vnd: number): string {

@@ -64,10 +64,10 @@ export function BrandSelectionTab({ report }: BrandSelectionTabProps) {
             <FileCheck2 size={16} color="var(--mantine-color-teal-6)" />
           </Group>
           <Text fw={700} size="lg" className="tabular-metric">
-            Kappa {formatNumberVi(ev.day3.judge_v2_kappa, 3)}
+            Kappa {formatNumberVi(ev.day3.judge_v2_kappa, 3, 3)}
           </Text>
           <Text size="xs" c="dimmed" mt={4}>
-            p = {formatNumberVi(ev.day3.paired_bootstrap_p_value, 3)}, tiết kiệm {formatNumberVi(ev.day3.tier_routing_saving_pct, 2)}% credit định tuyến
+            p = {formatNumberVi(ev.day3.paired_bootstrap_p_value, 3, 3)}, tiết kiệm {formatNumberVi(ev.day3.tier_routing_saving_pct, 2)}% credit định tuyến
           </Text>
         </Card>
 
@@ -97,7 +97,7 @@ export function BrandSelectionTab({ report }: BrandSelectionTabProps) {
               Hệ thống Y tế Vinmec dẫn đầu nhờ rủi ro pháp lý y khoa cao nhất và khớp trực tiếp kiến trúc cổng chặn 0 credit.
             </Text>
           </div>
-          <Badge color="teal" variant="light" size="md">
+          <Badge color="teal" variant="light" size="md" tt="none" style={{ flexShrink: 0 }}>
             Chốt chọn: Vinmec
           </Badge>
         </Group>
@@ -124,7 +124,7 @@ export function BrandSelectionTab({ report }: BrandSelectionTabProps) {
                         {row.brand_name}
                       </Text>
                       {row.is_selected && (
-                        <Badge color="teal" size="xs" variant="filled">
+                        <Badge color="teal" size="xs" variant="filled" tt="none" style={{ flexShrink: 0 }}>
                           Ưu tiên 1
                         </Badge>
                       )}

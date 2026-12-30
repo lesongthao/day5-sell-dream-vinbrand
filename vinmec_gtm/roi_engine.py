@@ -23,6 +23,16 @@ class RoiInput:
     gray_zone_rate: float = 0.12
 
 
+PILOT_ROI_INPUT = RoiInput(
+    hospitals=1,
+    assets_per_hospital_month=60,
+    visual_ratio=0.45,
+    voice_ratio=0.60,
+    defect_rate=0.25,
+    gray_zone_rate=0.12,
+)
+
+
 def compute_unit_credits(upstream: dict[str, Any]) -> dict[str, float]:
     """Trích xuất bảng đơn giá credit thực đo từ bằng chứng sống Day 1 đến Day 4."""
     d1 = upstream["day1"]
@@ -109,7 +119,7 @@ def build_expansion_waves(upstream: dict[str, Any]) -> list[dict[str, Any]]:
             "WAVE-1",
             "Tháng 1 đến 3 (Pilot và Khóa chuẩn)",
             "Vinmec Times City (3 chuyên khoa: Tim mạch, Sản phụ khoa, Nhi khoa)",
-            RoiInput(hospitals=1, assets_per_hospital_month=60, visual_ratio=0.45, voice_ratio=0.60, defect_rate=0.25, gray_zone_rate=0.12),
+            PILOT_ROI_INPUT,
             "Chốt sổ tay pháp lý Y khoa 75/2025, vận hành hộp Yêu cầu duyệt cho Hội đồng Y khoa và đạt 4/4 cổng nghiệm thu Pilot.",
         ),
         (

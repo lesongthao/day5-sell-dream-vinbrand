@@ -14,7 +14,7 @@ from vinmec_gtm.pilot_playbook import (
     build_product_feedback_roadmap,
     build_retention_loops,
 )
-from vinmec_gtm.roi_engine import RoiInput, build_expansion_waves, compute_unit_credits, simulate_monthly_roi
+from vinmec_gtm.roi_engine import PILOT_ROI_INPUT, build_expansion_waves, compute_unit_credits, simulate_monthly_roi
 from vinmec_gtm.upstream_bridge import load_upstream_evidence
 from vinmec_gtm.workflow_builder import build_vinmec_pilot_workflow
 from vinmec_gtm.workflow_validator import validate_workflow_document
@@ -81,7 +81,7 @@ def build_all_artifacts(project_root: Path) -> dict[str, Any]:
     """Sinh toàn bộ báo cáo JSON, hợp đồng chuyển giao sang Day 6 và đồ thị Pilot Vinmec."""
     upstream = load_upstream_evidence(project_root)
     matrix = evaluate_brand_matrix()
-    pilot_roi = simulate_monthly_roi(RoiInput(hospitals=1, assets_per_hospital_month=60), upstream)
+    pilot_roi = simulate_monthly_roi(PILOT_ROI_INPUT, upstream)
     waves = build_expansion_waves(upstream)
     workflow_doc = build_vinmec_pilot_workflow()
     wf_errors = validate_workflow_document(workflow_doc)

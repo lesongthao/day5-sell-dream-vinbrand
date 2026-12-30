@@ -19,6 +19,7 @@ import { BrandSelectionTab } from "./components/BrandSelectionTab";
 import { PilotPlanTab } from "./components/PilotPlanTab";
 import { RetentionExpansionTab } from "./components/RetentionExpansionTab";
 import { RoiWorkflowTab } from "./components/RoiWorkflowTab";
+import { formatSourceModeVi } from "./lib/formatters";
 import type { Day5Report } from "./types";
 
 export function App() {
@@ -64,7 +65,7 @@ export function App() {
             </Group>
 
             <Group gap="xs" wrap="nowrap" style={{ flexShrink: 0 }}>
-              <Badge color="teal" variant="light" visibleFrom="sm">
+              <Badge color="teal" variant="light" visibleFrom="sm" tt="none">
                 9 bước / 0 lỗi lược đồ
               </Badge>
               <Button
@@ -151,7 +152,7 @@ export function App() {
                   Hồ sơ Day 5: Chiến lược bán hàng, giữ chân và mở rộng Vita Dream cho Hệ thống Y tế Vinmec
                 </Text>
                 <Text size="xs" c="dimmed">
-                  Nguồn dữ liệu: {report.upstream_source_mode} (Day 1 đến Day 4)
+                  Nguồn dữ liệu: {formatSourceModeVi(report.upstream_source_mode)}
                 </Text>
               </Group>
             </Stack>

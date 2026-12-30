@@ -99,3 +99,41 @@ def test_build_all_artifacts_produces_valid_json_outputs(tmp_path: Path) -> None
     contract = json.loads((tmp_path / "data" / "day5" / "day5_gtm_contract.json").read_text(encoding="utf-8"))
     assert contract["schema"] == "day5-vinmec-gtm-contract/v1"
     assert contract["selected_brand_id"] == "vinmec"
+    assert contract["pilot_summary"]["monthly_credits"] == contract["expansion_year1"]["wave1_monthly_credits"]
+
+
+def test_upstream_bridge_reads_real_day3_report_and_day4_full_rerun_key(tmp_path: Path) -> None:
+    """Cầu nối dữ liệu phải đọc đúng khóa cases_total, credit_saving_pct từ Day 3 và naive_full_rerun_credits từ Day 4."""
+    (tmp_path / "day1-skincare-playbook" / "data" / "cocoon").mkdir(parents=True)
+    (tmp_path / "day2-inside-the-agent" / "data" / "day2").mkdir(parents=True)
+    (tmp_path / "day3-branded-video-eval" / "data" / "day3").mkdir(parents=True)
+    (tmp_path / "day4-self-correcting-pipeline" / "data" / "day4").mkdir(parents=True)
+    day5_dir = tmp_path / "day5-sell-dream-vinbrand"
+    day5_dir.mkdir(parents=True)
+
+    (tmp_path / "day1-skincare-playbook/data/cocoon/pipeline_contract.json").write_text(
+        json.dumps({"brand_profile": {"brand_name": "Cocoon Test"}, "skus": [1, 2, 3], "compliance_rules": [1] * 12}),
+        encoding="utf-8",
+    )
+    (tmp_path / "day2-inside-the-agent/data/day2/day2_handoff_contract.json").write_text(
+        json.dumps({"confirmed_hypotheses": ["H01"] * 10, "probe_execution": {"probes_executed": 4, "probe_credits_spent": 167.0}}),
+        encoding="utf-8",
+    )
+    (tmp_path / "day3-branded-video-eval/data/day3/day3_eval_contract.json").write_text(
+        json.dumps({"calibration_gate": {"judge_v2_kappa": 0.99, "paired_bootstrap_p_value": 0.002}}),
+        encoding="utf-8",
+    )
+    (tmp_path / "day3-branded-video-eval/data/day3/eval_report.json").write_text(
+        json.dumps({"summary_metrics": {"cases_total": 18, "credit_saving_pct": 81.25}}),
+        encoding="utf-8",
+    )
+    (tmp_path / "day4-self-correcting-pipeline/data/day4/day4_self_correct_contract.json").write_text(
+        json.dumps({"summary_metrics": {"naive_full_rerun_credits": 3333.0, "credit_saving_pct": 96.5}}),
+        encoding="utf-8",
+    )
+
+    loaded = load_upstream_evidence(day5_dir)
+    assert loaded["source_mode"] == "LIVE_DAY1_TO_DAY4_CONTRACTS"
+    assert loaded["day3"]["benchmark_cases"] == 18
+    assert loaded["day3"]["tier_routing_saving_pct"] == 81.25
+    assert loaded["day4"]["naive_rerun_credits"] == 3333.0

@@ -188,7 +188,7 @@ export function RoiWorkflowTab({ report }: RoiWorkflowTabProps) {
                   {formatNumberVi(sim.hoursSaved, 0)} giờ/tháng
                 </Text>
                 <Text size="xs" c="dimmed">
-                  Giảm 73,3% thời gian chờ duyệt từng ấn phẩm
+                  Giảm {formatNumberVi(report.pilot_roi_baseline.sla_reduction_pct, 1)}% thời gian chờ duyệt từng ấn phẩm
                 </Text>
               </Stack>
             </SimpleGrid>
@@ -202,31 +202,41 @@ export function RoiWorkflowTab({ report }: RoiWorkflowTabProps) {
               </Table.Thead>
               <Table.Tbody>
                 <Table.Tr>
-                  <Table.Td>Cổng pháp lý (1 cr) và Soạn kịch bản chuẩn (30 cr)</Table.Td>
+                  <Table.Td>
+                    Cổng pháp lý ({formatNumberVi(report.unit_credits.legal_gate_cr, 0)} cr) và Soạn kịch bản chuẩn ({formatNumberVi(report.unit_credits.text_draft_cr, 0)} cr)
+                  </Table.Td>
                   <Table.Td ta="right" className="tabular-metric">
                     {formatNumberVi(sim.breakdown.scriptAndGate, 0)} cr
                   </Table.Td>
                 </Table.Tr>
                 <Table.Tr>
-                  <Table.Td>Sinh ảnh minh họa 9:16 Seedream 5.5 (300 cr)</Table.Td>
+                  <Table.Td>
+                    Sinh ảnh minh họa 9:16 Seedream 5.5 ({formatNumberVi(report.unit_credits.seedream_image_cr, 0)} cr)
+                  </Table.Td>
                   <Table.Td ta="right" className="tabular-metric">
                     {formatNumberVi(sim.breakdown.visualSeedream, 0)} cr
                   </Table.Td>
                 </Table.Tr>
                 <Table.Tr>
-                  <Table.Td>Giọng đọc tư vấn Eleven v4 (11 cr)</Table.Td>
+                  <Table.Td>
+                    Giọng đọc tư vấn Eleven v4 ({formatNumberVi(report.unit_credits.eleven_v4_voice_cr, 0)} cr)
+                  </Table.Td>
                   <Table.Td ta="right" className="tabular-metric">
                     {formatNumberVi(sim.breakdown.voiceEleven, 0)} cr
                   </Table.Td>
                 </Table.Tr>
                 <Table.Tr>
-                  <Table.Td>Sửa cục bộ Tầng 1 sau lọc 0 cr (17 cr)</Table.Td>
+                  <Table.Td>
+                    Sửa cục bộ Tầng 1 sau lọc 0 cr ({formatNumberVi(report.unit_credits.local_rewrite_cr, 0)} cr)
+                  </Table.Td>
                   <Table.Td ta="right" className="tabular-metric">
                     {formatNumberVi(sim.breakdown.tier1Rewrite, 0)} cr
                   </Table.Td>
                 </Table.Tr>
                 <Table.Tr>
-                  <Table.Td>Thẩm định chuyên sâu vùng xám bằng Node Agent (88 cr)</Table.Td>
+                  <Table.Td>
+                    Thẩm định chuyên sâu vùng xám bằng Node Agent ({formatNumberVi(report.unit_credits.agent_audit_cr, 0)} cr)
+                  </Table.Td>
                   <Table.Td ta="right" className="tabular-metric">
                     {formatNumberVi(sim.breakdown.grayZoneAgent, 0)} cr
                   </Table.Td>

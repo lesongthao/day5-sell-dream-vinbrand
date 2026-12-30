@@ -64,7 +64,7 @@ export function PilotPlanTab({ report }: PilotPlanTabProps) {
                   key={item.week}
                   title={
                     <Group gap="xs" wrap="wrap">
-                      <Badge color="teal" variant="light" size="sm">
+                      <Badge color="teal" variant="light" size="sm" tt="none" style={{ flexShrink: 0 }}>
                         {item.week}
                       </Badge>
                       <Text fw={600} size="sm">

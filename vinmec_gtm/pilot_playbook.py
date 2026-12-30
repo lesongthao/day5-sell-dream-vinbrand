@@ -81,6 +81,11 @@ def build_pilot_schedule() -> list[dict[str, Any]]:
     ]
 
 
+def _fmt_vi(value: float, decimals: int = 2) -> str:
+    """Định dạng số theo chuẩn tiếng Việt (dấu phẩy thập phân, dấu chấm ngăn nghìn)."""
+    return f"{value:,.{decimals}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+
+
 def build_pilot_exit_gates(upstream: dict[str, Any]) -> list[dict[str, Any]]:
     """4 cổng nghiệm thu định lượng bắt buộc sau 30 ngày Pilot để chuyển sang hợp đồng năm."""
     return [
@@ -88,13 +93,13 @@ def build_pilot_exit_gates(upstream: dict[str, Any]) -> list[dict[str, Any]]:
             "gate_id": "GATE-01",
             "metric": "An toàn pháp lý y khoa (Fail-Closed)",
             "target": "0 ấn phẩm vi phạm Luật 75/2025/QH15 hoặc Luật 15/2023/QH15 lọt tới bước xuất bản",
-            "benchmark": f"Kế thừa Day 1 (12 quy tắc) và Day 3 Judge V2 đạt Kappa = {upstream['day3']['judge_v2_kappa']:.3f}",
+            "benchmark": f"Kế thừa Day 1 (12 quy tắc) và Day 3 Judge V2 đạt Kappa = {_fmt_vi(upstream['day3']['judge_v2_kappa'], 3)}",
         },
         {
             "gate_id": "GATE-02",
             "metric": "Độ đồng thuận chuyên môn Hội đồng Y khoa",
             "target": "Cohen's Kappa >= 0,85 giữa bộ chấm điểm tự động và bác sĩ phản biện trên 30 ấn phẩm Pilot",
-            "benchmark": f"Chuẩn hiệu chuẩn thống kê Paired Bootstrap Day 3 (p = {upstream['day3']['paired_bootstrap_p_value']:.3f})",
+            "benchmark": f"Chuẩn hiệu chuẩn thống kê Paired Bootstrap Day 3 (p = {_fmt_vi(upstream['day3']['paired_bootstrap_p_value'], 3)})",
         },
         {
             "gate_id": "GATE-03",
@@ -106,7 +111,7 @@ def build_pilot_exit_gates(upstream: dict[str, Any]) -> list[dict[str, Any]]:
             "gate_id": "GATE-04",
             "metric": "Hiệu quả chi phí và kiểm soát credit",
             "target": "Tiết kiệm >= 80% chi phí so với thuê agency ngoài và >= 75% credit sửa lỗi nhờ định tuyến 3 tầng",
-            "benchmark": f"Day 4 thực chứng tiết kiệm {upstream['day4']['credit_saving_pct']:.2f}% credit sửa lỗi kèm trần 120 cr/ca",
+            "benchmark": f"Day 4 thực chứng tiết kiệm {_fmt_vi(upstream['day4']['credit_saving_pct'], 2)}% credit sửa lỗi kèm trần 120 cr/ca",
         },
     ]
 
