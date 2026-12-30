@@ -1,0 +1,517 @@
+{
+  "schema": "day5-vinmec-gtm-report/v1",
+  "day": 5,
+  "selected_brand": "Hệ thống Y tế Vinmec",
+  "upstream_source_mode": "LIVE_DAY1_TO_DAY4_CONTRACTS",
+  "upstream_evidence": {
+    "source_mode": "LIVE_DAY1_TO_DAY4_CONTRACTS",
+    "day1": {
+      "brand_name": "Cocoon Vietnam",
+      "sku_count": 3,
+      "compliance_rules": 12,
+      "live_net_credits": 314.0,
+      "seedream_image_credits": 300.0,
+      "eleven_v4_credits": 11.0,
+      "text_smoke_gate_credits": 2.8,
+      "live_image_delta_e00": 11.621
+    },
+    "day2": {
+      "confirmed_hypotheses": 10,
+      "probes_executed": 4,
+      "probe_credits_spent": 167.0,
+      "legal_gate_credits": 1.0,
+      "local_rewrite_credits": 17.0,
+      "text_node_credits": 30.0,
+      "agent_node_credits": 88.0,
+      "agent_vs_text_cost_ratio": 2.93,
+      "agent_vs_text_latency_ratio": 3.6,
+      "cot_leak_snippet": "Hmm, need to be under 16 words...",
+      "tool_trace": "Đã đọc /resources/brand/guidelines.md"
+    },
+    "day3": {
+      "benchmark_cases": 12,
+      "judge_v2_kappa": 1.0,
+      "paired_bootstrap_p_value": 0.001,
+      "tier_routing_saving_pct": 77.46
+    },
+    "day4": {
+      "backlog_processed": 8,
+      "repaired_verified_pass": 7,
+      "zero_credit_repaired": 5,
+      "hitl_escalated": 1,
+      "total_repair_credits": 105.0,
+      "naive_rerun_credits": 2512.0,
+      "credit_saving_pct": 95.82,
+      "circuit_breaker_cap_credits": 120.0
+    }
+  },
+  "brand_matrix": {
+    "weights": {
+      "recurring_volume": 0.25,
+      "compliance_urgency": 0.25,
+      "day14_transfer_fit": 0.2,
+      "pilot_30d_speed": 0.15,
+      "multi_site_expansion": 0.15
+    },
+    "selected_brand_id": "vinmec",
+    "selected_brand_name": "Hệ thống Y tế Vinmec",
+    "rankings": [
+      {
+        "brand_id": "vinmec",
+        "brand_name": "Hệ thống Y tế Vinmec",
+        "segment": "Y tế tư nhân chuẩn JCI (9 bệnh viện, 4 phòng khám)",
+        "scores": {
+          "recurring_volume": 95,
+          "compliance_urgency": 98,
+          "day14_transfer_fit": 96,
+          "pilot_30d_speed": 90,
+          "multi_site_expansion": 92
+        },
+        "wedge_reason": "Rủi ro pháp lý y khoa cao nhất (Luật Quảng cáo 75/2025/QH15 và Luật Khám chữa bệnh 15/2023/QH15), nhu cầu sản xuất bản tin giáo dục bệnh nhân hằng tuần dày đặc ở 9 bệnh viện và khớp trực tiếp kiến trúc cổng chặn 0 credit đã chứng minh ở Day 1 đến Day 4.",
+        "primary_pain": "Mất 5 đến 10 ngày chờ Hội đồng Chuyên môn và Pháp chế rà từng kịch bản tư vấn sức khỏe vì lo AI bịa đặt công dụng chữa bệnh.",
+        "weighted_score": 94.75,
+        "is_selected": true
+      },
+      {
+        "brand_id": "vincom",
+        "brand_name": "Vincom Retail",
+        "segment": "88 trung tâm thương mại toàn quốc",
+        "scores": {
+          "recurring_volume": 88,
+          "compliance_urgency": 68,
+          "day14_transfer_fit": 78,
+          "pilot_30d_speed": 85,
+          "multi_site_expansion": 90
+        },
+        "wedge_reason": "Khối lượng nội dung khuyến mãi theo tuần cao nhưng biên độ rủi ro pháp lý thấp hơn Vinmec, khiến giá trị khác biệt của cổng kiểm định 0 credit ít cấp bách hơn ở bước mở cửa.",
+        "primary_pain": "Cần địa phương hóa nhanh ấn phẩm sự kiện cuối tuần cho nhiều trung tâm thương mại cùng lúc.",
+        "weighted_score": 80.85,
+        "is_selected": false
+      },
+      {
+        "brand_id": "vinfast",
+        "brand_name": "VinFast",
+        "segment": "Ô tô và xe máy điện",
+        "scores": {
+          "recurring_volume": 82,
+          "compliance_urgency": 80,
+          "day14_transfer_fit": 79,
+          "pilot_30d_speed": 70,
+          "multi_site_expansion": 86
+        },
+        "wedge_reason": "Chu kỳ phê duyệt hình ảnh xe chuẩn xác thân vỏ CGI kéo dài và đòi hỏi kiểm duyệt toàn cầu nghiêm ngặt, khó chốt triển khai 30 ngày gọn như nhánh truyền thông y khoa giáo dục của Vinmec.",
+        "primary_pain": "Yêu cầu độ chính xác tuyệt đối về chi tiết cơ khí thân xe và thông số pin trên mọi góc máy.",
+        "weighted_score": 79.7,
+        "is_selected": false
+      },
+      {
+        "brand_id": "gsm",
+        "brand_name": "Xanh SM (GSM)",
+        "segment": "Di chuyển điện và giao vận",
+        "scores": {
+          "recurring_volume": 84,
+          "compliance_urgency": 72,
+          "day14_transfer_fit": 75,
+          "pilot_30d_speed": 84,
+          "multi_site_expansion": 82
+        },
+        "wedge_reason": "Nhanh về tốc độ ra chiến dịch nhưng danh mục thông điệp hẹp (giá cước, mã giảm giá, mở tuyến) nên dễ bị so sánh trực tiếp với công cụ thiết kế mẫu giá rẻ.",
+        "primary_pain": "Cần cập nhật liên tục thông điệp ưu đãi tài xế và khách hàng theo từng tỉnh thành.",
+        "weighted_score": 78.9,
+        "is_selected": false
+      },
+      {
+        "brand_id": "vinhomes",
+        "brand_name": "Vinhomes",
+        "segment": "Đại đô thị và bất động sản",
+        "scores": {
+          "recurring_volume": 74,
+          "compliance_urgency": 82,
+          "day14_transfer_fit": 76,
+          "pilot_30d_speed": 72,
+          "multi_site_expansion": 88
+        },
+        "wedge_reason": "Chiến dịch rơi theo sóng mở bán dự án lớn thay vì nhịp tuần đều đặn; phụ thuộc nặng vào ảnh phối cảnh 3D kiến trúc thật thay vì sinh ảnh tạo sinh.",
+        "primary_pain": "Độ chính xác phối cảnh công trình và tiến độ pháp lý từng phân khu đòi hỏi dựng 3D chuyên biệt.",
+        "weighted_score": 78.2,
+        "is_selected": false
+      }
+    ]
+  },
+  "objections": [
+    {
+      "id": "OBJ-01",
+      "owner": "Trưởng ban Pháp chế và Quản lý chất lượng JCI",
+      "objection": "AI tạo sinh rất dễ bịa đặt lời hứa chữa khỏi bệnh, vi phạm Luật Quảng cáo 75/2025/QH15 và làm ảnh hưởng uy tín chuẩn JCI.",
+      "proof_source": "Day 2 Probe 1 (H06, H10) và Day 3 Judge V2 (Kappa = 1.000)",
+      "rebuttal": "Dream không tin tưởng bộ lọc mặc định của mô hình. Hệ thống dựng cổng text + if Fail-Closed: cổng rà 1 credit chặn mọi từ khóa chữa khỏi/cam kết 100%, ngắn mạch nhánh sinh media ở 0 credit và kiểm định chéo đạt Kappa 1,000 (p = 0,001)."
+    },
+    {
+      "id": "OBJ-02",
+      "owner": "Giám đốc Chuyên môn / Hội đồng Y khoa",
+      "objection": "Bác sĩ không có thời gian đọc hàng trăm bản nháp dài dòng hoặc phát hiện lỗi AI rò tiếng Anh, nhầm phác đồ giữa các chuyên khoa.",
+      "proof_source": "Day 2 Probe 2 (H07), Probe 3 (H08) và Day 4 (tiết kiệm 95.82%)",
+      "rebuttal": "Cơ chế refs tường minh cô lập hoàn toàn ngữ cảnh giữa Tim mạch, Sản khoa và Nhi khoa (Probe 2 xác nhận 0% rò rỉ theo cạnh). Tầng 0 tự lọc rò nháp tiếng Anh ở 0 credit và Cầu dao ngắt mạch chỉ đẩy đúng ca vùng xám cần chuyên môn vào hộp Yêu cầu duyệt (HITL)."
+    },
+    {
+      "id": "OBJ-03",
+      "owner": "Giám đốc Marketing Vinmec",
+      "objection": "Nếu AI sinh sai giọng đọc hoặc sai bố cục khung dọc 9:16 thì chạy lại nhiều lần sẽ đội ngân sách credit không kiểm soát được.",
+      "proof_source": "Day 1 (314 cr/bộ) và Day 4 (105 cr so với 2512 cr)",
+      "rebuttal": "Khi 1 bước lỗi, Dream cho chạy lại cục bộ đúng node đó (11 cr cho giọng Eleven v4, 17 cr cho viết lại kịch bản) thay vì chạy lại cả đồ thị 314 cr. Thực nghiệm Day 4 giảm 95,82% chi phí sửa lỗi và đặt trần cầu dao 120 cr/ca cùng sổ cái chống chạy trùng 0 cr."
+    },
+    {
+      "id": "OBJ-04",
+      "owner": "Giám đốc CNTT và Chuyển đổi số",
+      "objection": "Mỗi bệnh viện trong hệ thống 9 cơ sở có gói khám và tên bác sĩ khác nhau, làm sao giữ đúng bản sắc Vinmec mà không bị lẫn nội dung chung của tập đoàn?",
+      "proof_source": "Day 2 Probe 4 (Đã đọc /resources/brand/guidelines.md, chênh lệch chi phí 2.93x)",
+      "rebuttal": "Mỗi bệnh viện/chuyên khoa gắn 1 tệp /resources/brand/guidelines.md chuẩn hóa. Đường chính dùng Node Viết (30 cr, 17,2 giây) cho sản xuất hàng loạt và chỉ bật Node Agent (88 cr) khi cần thẩm định tuân thủ chuyên sâu."
+    }
+  ],
+  "buying_center": [
+    {
+      "role": "Giám đốc Marketing Vinmec (Champion)",
+      "kpi": "Tăng gấp 3 lần sản lượng bản tin sức khỏe và chiến dịch gói khám theo mùa tại từng bệnh viện.",
+      "fear": "Agency bàn giao chậm, chi phí sản xuất video ngắn tăng cao khi phủ đủ 9 bệnh viện và 4 phòng khám.",
+      "dream_value": "Rút thời gian từ bản tóm tắt đến bản thảo đa kênh xuống dưới 15 phút với chi phí credit dự báo được."
+    },
+    {
+      "role": "Trưởng ban Pháp chế và Quản lý chất lượng JCI (Gatekeeper)",
+      "kpi": "0 vi phạm Luật Quảng cáo 75/2025/QH15, Luật Khám chữa bệnh 15/2023/QH15 và duy trì chuẩn kiểm định JCI.",
+      "fear": "AI sinh câu cam kết chữa khỏi bệnh, thổi phồng hiệu quả điều trị hoặc làm lộ thông tin ca bệnh.",
+      "dream_value": "Cổng tiền kiểm Fail-Closed 0 credit chặn từ cấm, nhật ký kiểm toán từng bước và cô lập ngữ cảnh refs."
+    },
+    {
+      "role": "Giám đốc Chuyên môn / Hội đồng Y khoa (Approver)",
+      "kpi": "Độ chính xác thuật ngữ y khoa và giảm tải thời gian bác sĩ phải biên tập lại câu chữ từ đầu.",
+      "fear": "Bác sĩ mất hàng giờ đọc nháp kém chất lượng hoặc phải sửa các lỗi trình bày vụn vặt.",
+      "dream_value": "Bác sĩ chỉ nhận thông báo Yêu cầu duyệt (HITL) ở đúng ca vùng xám chuyên khoa và bấm chạy lại cục bộ 1 bước."
+    },
+    {
+      "role": "Giám đốc CNTT và Chuyển đổi số (Technical Buyer)",
+      "kpi": "An toàn dữ liệu nội bộ, kiểm soát chi phí theo phòng ban và không phát sinh gánh nặng bảo trì phức tạp.",
+      "fear": "Chi phí mô hình AI bùng nổ không trần, chạy lặp lãng phí hoặc rò rỉ tài liệu nội bộ giữa các đơn vị.",
+      "dream_value": "Cầu dao ngắt mạch 120 cr/ca, sổ cái lũy đẳng SHA-256 chống trừ trùng và chuẩn workflow JSON mở pam.workflow v1."
+    }
+  ],
+  "pilot_schedule": [
+    {
+      "week": "Tuần 1",
+      "title": "Nạp chuẩn pháp lý Y khoa và Sổ tay thương hiệu",
+      "deliverables": [
+        "Chuyển hóa 20 quy tắc Luật 75/2025/QH15, Luật 15/2023/QH15 và danh mục từ cấm y khoa vào cổng Tầng 0.",
+        "Đặt tệp /resources/brand/guidelines.md riêng cho Vinmec Times City và 3 chuyên khoa (Tim mạch, Sản phụ khoa, Nhi khoa).",
+        "Nạp kiểm định tĩnh 0 credit đồ thị vinmec-day5-pilot-workflow.json (9 bước / 8 cạnh) không lỗi lược đồ."
+      ],
+      "owner": "Solution Engineer Dream + Pháp chế Vinmec"
+    },
+    {
+      "week": "Tuần 2",
+      "title": "Hiệu chuẩn bộ chấm điểm với Hội đồng Y khoa",
+      "deliverables": [
+        "Chạy thử 15 kịch bản thực tế (10 ca chuẩn, 5 ca gài bẫy từ cấm chữa bệnh) để đối chiếu với Hội đồng Y khoa.",
+        "Khóa bộ lọc chống rò nháp tiếng Anh (bài học Day 2 Probe 3) và kiểm tra cô lập refs giữa 3 chuyên khoa.",
+        "Tinh chỉnh Rubric đạt đồng thuận Cohen's Kappa >= 0,85 trước khi cho sinh ảnh và giọng đọc."
+      ],
+      "owner": "Hội đồng Y khoa + Đội vận hành Dream"
+    },
+    {
+      "week": "Tuần 3",
+      "title": "Sản xuất song song 30 ấn phẩm thực chiến",
+      "deliverables": [
+        "Sản xuất 30 bộ nội dung tư vấn sức khỏe và gói khám tổng quát (kịch bản 9:16, ảnh minh họa an toàn, giọng đọc Eleven v4).",
+        "Áp dụng quy trình HITL Yêu cầu duyệt và nút Chạy lại cục bộ 1 node cho mọi chỉnh sửa từ bác sĩ.",
+        "Ghi nhận tự động chi phí credit từng node, tỷ lệ sửa ở 0 credit và thời gian duyệt thực tế."
+      ],
+      "owner": "Marketing Vinmec Times City + Bác sĩ phụ trách"
+    },
+    {
+      "week": "Tuần 4",
+      "title": "Nghiệm thu 4 cổng KPI và ký lộ trình mở rộng Sóng 2",
+      "deliverables": [
+        "Đối soát báo cáo 4 cổng nghiệm thu trước Ban Giám đốc Vinmec (Pháp lý, Chất lượng, SLA, ROI).",
+        "Chốt bộ mẫu tái sử dụng cho 4 bệnh viện trọng điểm (Times City, Central Park, Đà Nẵng, Nha Trang).",
+        "Ký hợp đồng năm với hạn mức credit phân bổ theo từng bệnh viện và ngưỡng cảnh báo ngân sách."
+      ],
+      "owner": "Ban Giám đốc Vinmec + Enterprise Sales Dream"
+    }
+  ],
+  "pilot_exit_gates": [
+    {
+      "gate_id": "GATE-01",
+      "metric": "An toàn pháp lý y khoa (Fail-Closed)",
+      "target": "0 ấn phẩm vi phạm Luật 75/2025/QH15 hoặc Luật 15/2023/QH15 lọt tới bước xuất bản",
+      "benchmark": "Kế thừa Day 1 (12 quy tắc) và Day 3 Judge V2 đạt Kappa = 1.000"
+    },
+    {
+      "gate_id": "GATE-02",
+      "metric": "Độ đồng thuận chuyên môn Hội đồng Y khoa",
+      "target": "Cohen's Kappa >= 0,85 giữa bộ chấm điểm tự động và bác sĩ phản biện trên 30 ấn phẩm Pilot",
+      "benchmark": "Chuẩn hiệu chuẩn thống kê Paired Bootstrap Day 3 (p = 0.001)"
+    },
+    {
+      "gate_id": "GATE-03",
+      "metric": "Rút ngắn thời gian phê duyệt (Approval SLA)",
+      "target": "Giảm tối thiểu 65% thời gian chờ duyệt (từ 4,5 giờ công/ấn phẩm xuống <= 1,2 giờ)",
+      "benchmark": "Tận dụng ngắn mạch 0 credit và hộp Yêu cầu duyệt cục bộ (Day 2 H02, H04)"
+    },
+    {
+      "gate_id": "GATE-04",
+      "metric": "Hiệu quả chi phí và kiểm soát credit",
+      "target": "Tiết kiệm >= 80% chi phí so với thuê agency ngoài và >= 75% credit sửa lỗi nhờ định tuyến 3 tầng",
+      "benchmark": "Day 4 thực chứng tiết kiệm 95.82% credit sửa lỗi kèm trần 120 cr/ca"
+    }
+  ],
+  "retention_loops": [
+    {
+      "loop_id": "RET-01",
+      "cadence": "Hằng tuần (Thứ 2)",
+      "name": "Kho quy chuẩn Y khoa sống (/resources/brand/guidelines.md)",
+      "trigger": "Mỗi khi Pháp chế hoặc Hội đồng Y khoa sửa một thuật ngữ nhạy cảm trong hộp duyệt.",
+      "stickiness": "Quy tắc mới tự cập nhật vào sổ tay workspace; càng dùng lâu bộ lọc càng chính xác và khó thay bằng công cụ rời."
+    },
+    {
+      "loop_id": "RET-02",
+      "cadence": "Hằng ngày (Khi sinh media)",
+      "name": "Hàng đợi Yêu cầu duyệt 1 chạm cho Bác sĩ chuyên khoa",
+      "trigger": "Node ảnh/giọng dừng tại trạng thái Yêu cầu duyệt hoặc Cầu dao ngắt mạch chuyển vùng xám.",
+      "stickiness": "Bác sĩ chỉ bấm duyệt hoặc chạy lại cục bộ 1 bước ngay trên link công việc thay vì rà email và file Word rời rạc."
+    },
+    {
+      "loop_id": "RET-03",
+      "cadence": "Hằng tháng (Đầu kỳ)",
+      "name": "Lịch dịch tễ và gói khám theo mùa nạp sẵn vòng lặp forEach",
+      "trigger": "Lịch tiêm chủng cúm, sốt xuất huyết, khám tổng quát doanh nghiệp lặp lại theo quý ở 13 cơ sở.",
+      "stickiness": "Nhân bản hàng loạt theo danh sách bệnh viện trong 1 lần chạy, đảm bảo địa chỉ và số hotline từng cơ sở luôn chuẩn."
+    },
+    {
+      "loop_id": "RET-04",
+      "cadence": "Hằng tháng (Đối soát)",
+      "name": "Báo cáo tiết kiệm credit và kiểm toán JCI tự động",
+      "trigger": "Sổ cái lũy đẳng ghi nhận đầy đủ phiên bản đã chặn, đã sửa và người phê duyệt cuối cùng.",
+      "stickiness": "Trở thành hồ sơ bằng chứng tuân thủ phục vụ thanh tra y tế và đánh giá tái chứng nhận JCI định kỳ."
+    }
+  ],
+  "product_roadmap": [
+    {
+      "id": "PROD-01",
+      "evidence": "Day 2 H04 (Hộp duyệt mặc định chuyển tiếp)",
+      "gap": "Node media hiện gắn huy hiệu Yêu cầu duyệt nhưng mặc định chuyển tiếp kết quả nếu không chặn tay.",
+      "upgrade": "Bổ sung chế độ Hard-Stop HITL bắt buộc chữ ký duyệt từ vai trò Pháp chế/Bác sĩ trước khi mở khóa bước xuất bản."
+    },
+    {
+      "id": "PROD-02",
+      "evidence": "Day 2 Probe 3 H08 (Rò nháp tiếng Anh ở lượt 3 forEach)",
+      "gap": "Lượt chạy lặp trong forEach có thể lọt câu suy nghĩ nội bộ tiếng Anh vào văn bản đầu ra.",
+      "upgrade": "Tích hợp bộ lọc làm sạch đầu ra Tầng 0 (0 credit) ngay trong tầng runtime của Dream trước khi bàn giao sang Eleven v4."
+    },
+    {
+      "id": "PROD-03",
+      "evidence": "Day 2 Probe 4 H09 (Lệch /resources/brand/guidelines.md)",
+      "gap": "Một workspace dùng chung một tệp guidelines.md dễ gây xung đột khi phục vụ nhiều đơn vị hoặc chuyên khoa.",
+      "upgrade": "Hỗ trợ đa hồ sơ thương hiệu theo cấp thư mục (/resources/brand/<co-so>.md) chọn trực tiếp ở node ask."
+    },
+    {
+      "id": "PROD-04",
+      "evidence": "Day 1 & Day 2 H05 (Nhãn AI Seedream 5.5 ở dải đáy 26% và ΔE00 = 11,621)",
+      "gap": "Ảnh dọc 9:16 bị chèn chữ AI đè vùng giao diện TikTok/Reels và lệch màu nhận diện khi thiếu ảnh neo.",
+      "upgrade": "Cho phép khóa bộ ảnh chuẩn bệnh viện/bác sĩ (Reference Lock) và chuyển nhãn công bố AI lên góc an toàn 14%."
+    },
+    {
+      "id": "PROD-05",
+      "evidence": "Day 2 H03 (Khấu trừ ví số nguyên so với chi phí lẻ từng node)",
+      "gap": "Quản trị viên chưa đặt được hạn mức cứng theo phòng ban hoặc xem cảnh báo sớm trước khi chạy đồ thị lớn.",
+      "upgrade": "Bổ sung ước tính trần credit trước khi bấm Chạy và cầu dao ngân sách theo từng bệnh viện trong cùng tổ chức."
+    }
+  ],
+  "unit_credits": {
+    "legal_gate_cr": 1.0,
+    "text_draft_cr": 30.0,
+    "local_rewrite_cr": 17.0,
+    "agent_audit_cr": 88.0,
+    "seedream_image_cr": 300.0,
+    "eleven_v4_voice_cr": 11.0,
+    "naive_full_rerun_cr": 314.0
+  },
+  "pilot_roi_baseline": {
+    "total_assets_month": 60,
+    "dream_total_credits": 12018.2,
+    "naive_unoptimized_credits": 21279.0,
+    "workflow_credit_saving_pct": 43.52,
+    "dream_cost_vnd": 1442184,
+    "agency_cost_vnd": 111000000,
+    "net_saving_vnd": 109557816,
+    "saving_pct_vs_agency": 98.7,
+    "hours_saved_month": 198.0,
+    "sla_reduction_pct": 73.3,
+    "credit_breakdown": {
+      "script_and_gate_cr": 1860.0,
+      "visual_seedream_cr": 9000.0,
+      "voice_eleven_v4_cr": 429.0,
+      "tier1_local_rewrite_cr": 95.6,
+      "gray_zone_agent_cr": 633.6
+    }
+  },
+  "expansion_waves": [
+    {
+      "wave_id": "WAVE-1",
+      "period": "Tháng 1 đến 3 (Pilot và Khóa chuẩn)",
+      "scope": "Vinmec Times City (3 chuyên khoa: Tim mạch, Sản phụ khoa, Nhi khoa)",
+      "hospitals": 1,
+      "monthly_assets": 60,
+      "monthly_credits": 11085.2,
+      "monthly_saving_vnd": 109669776,
+      "workflow_saving_pct": 45.52,
+      "milestone": "Chốt sổ tay pháp lý Y khoa 75/2025, vận hành hộp Yêu cầu duyệt cho Hội đồng Y khoa và đạt 4/4 cổng nghiệm thu Pilot."
+    },
+    {
+      "wave_id": "WAVE-2",
+      "period": "Tháng 4 đến 6 (Nhân rộng 4 bệnh viện trọng điểm)",
+      "scope": "Times City, Central Park, Đà Nẵng, Nha Trang (4 bệnh viện lớn)",
+      "hospitals": 4,
+      "monthly_assets": 300,
+      "monthly_credits": 59467.5,
+      "monthly_saving_vnd": 547863900,
+      "workflow_saving_pct": 41.52,
+      "milestone": "Nhân bản đồ thị chuẩn sang 4 đầu cầu, khóa cách ly ngữ cảnh refs theo từng chuyên khoa và lịch tiêm chủng địa phương."
+    },
+    {
+      "wave_id": "WAVE-3",
+      "period": "Tháng 7 đến 9 (Phủ toàn mạng lưới 13 cơ sở)",
+      "scope": "9 bệnh viện đa khoa quốc tế và 4 phòng khám Vinmec (Zalo OA, TikTok, màn hình sảnh)",
+      "hospitals": 13,
+      "monthly_assets": 845,
+      "monthly_credits": 178937.2,
+      "monthly_saving_vnd": 1541777536,
+      "workflow_saving_pct": 38.07,
+      "milestone": "Kết nối xuất bản đa kênh 9:16 và 16:9, chuẩn hóa kho tài sản bác sĩ chính hãng giúp giảm trượt hình ảnh Seedream 5.5."
+    },
+    {
+      "wave_id": "WAVE-4",
+      "period": "Tháng 10 đến 12 (Du lịch Y tế đa ngôn ngữ)",
+      "scope": "Toàn hệ thống Vinmec kèm nhánh khách quốc tế (Anh, Hàn, Nhật) tại Phú Quốc, Nha Trang, Đà Nẵng",
+      "hospitals": 13,
+      "monthly_assets": 1235,
+      "monthly_credits": 281249.6,
+      "monthly_saving_vnd": 2251000048,
+      "workflow_saving_pct": 35.26,
+      "milestone": "Bản địa hóa đa ngôn ngữ bằng vòng lặp forEach và giọng Eleven v4 có kiểm định thuật ngữ y khoa bản địa."
+    }
+  ],
+  "workflow_summary": {
+    "file": "assets/day5/vinmec-day5-pilot-workflow.json",
+    "name": "Day 5 - Vinmec Pilot 30 Ngày (Cổng Pháp Lý Y Khoa Fail-Closed & HITL)",
+    "node_count": 9,
+    "edge_count": 8,
+    "validation_errors": 0,
+    "nodes": [
+      {
+        "id": "ask-vm-brief",
+        "type": "ask",
+        "label": "1. Nhập chủ đề y khoa và cơ sở Vinmec",
+        "x": 60,
+        "y": 240
+      },
+      {
+        "id": "text-vm-legal-gate",
+        "type": "text",
+        "label": "2. Cổng pháp lý Luật 75/2025 và 15/2023",
+        "x": 360,
+        "y": 240
+      },
+      {
+        "id": "if-vm-legal-pass",
+        "type": "if",
+        "label": "3. Ngắn mạch 0 credit theo kết quả pháp lý",
+        "x": 660,
+        "y": 240
+      },
+      {
+        "id": "text-vm-script-9x16",
+        "type": "text",
+        "label": "4A. Soạn kịch bản giáo dục sức khỏe 9:16",
+        "x": 960,
+        "y": 100
+      },
+      {
+        "id": "image-vm-visual-9x16",
+        "type": "image",
+        "label": "5A. Sinh ảnh minh họa y khoa 9:16 (Seedream 5.5)",
+        "x": 1280,
+        "y": 20
+      },
+      {
+        "id": "speech-vm-vo-vi",
+        "type": "speech",
+        "label": "5B. Giọng đọc tư vấn sức khỏe (Eleven v4)",
+        "x": 1280,
+        "y": 190
+      },
+      {
+        "id": "text-vm-hitl-dossier",
+        "type": "text",
+        "label": "6A. Lập phiếu trình Hội đồng Y khoa duyệt tay",
+        "x": 1600,
+        "y": 100
+      },
+      {
+        "id": "text-vm-safe-rewrite",
+        "type": "text",
+        "label": "4B. Sửa cục bộ câu chữ vi phạm (nhánh chặn)",
+        "x": 960,
+        "y": 380
+      },
+      {
+        "id": "agent-vm-medical-audit",
+        "type": "agent",
+        "label": "5C. Thẩm định chuyên sâu và lập biên bản chặn",
+        "x": 1280,
+        "y": 380
+      }
+    ],
+    "edges": [
+      {
+        "id": "ve-01",
+        "source": "ask-vm-brief",
+        "target": "text-vm-legal-gate"
+      },
+      {
+        "id": "ve-02",
+        "source": "text-vm-legal-gate",
+        "target": "if-vm-legal-pass"
+      },
+      {
+        "id": "ve-03",
+        "source": "if-vm-legal-pass",
+        "target": "text-vm-script-9x16",
+        "port": "then"
+      },
+      {
+        "id": "ve-04",
+        "source": "if-vm-legal-pass",
+        "target": "text-vm-safe-rewrite",
+        "port": "else"
+      },
+      {
+        "id": "ve-05",
+        "source": "text-vm-script-9x16",
+        "target": "image-vm-visual-9x16"
+      },
+      {
+        "id": "ve-06",
+        "source": "text-vm-script-9x16",
+        "target": "speech-vm-vo-vi"
+      },
+      {
+        "id": "ve-07",
+        "source": "text-vm-script-9x16",
+        "target": "text-vm-hitl-dossier"
+      },
+      {
+        "id": "ve-08",
+        "source": "text-vm-safe-rewrite",
+        "target": "agent-vm-medical-audit"
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
-node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
 web/node_modules/
 web/dist/
-__pycache__/
-.pytest_cache/
-*.pyc
+*.tsbuildinfo
 .env
-.env.*
+.DS_Store

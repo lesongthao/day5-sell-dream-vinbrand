@@ -1,31 +1,22 @@
-# Day 5: Chiến lược bán, giữ chân và mở rộng Dream cho VinFast
+# Day 5: Chiến lược bán, giữ chân và mở rộng Vita Dream cho Hệ thống Y tế Vinmec
 
-Bản trình bày tương tác trả lời đề bài Day 5: *"How would you sell Dream to VinFast / VinMec / Vincom / Vinhomes / GSM (pick one) and make sure they come back and keep expanding their usage on Dream?"*
+Hệ thống phân tích chiến lược thương mại doanh nghiệp (GTM), kế hoạch triển khai Pilot 30 ngày, mô hình giữ chân và bộ mô phỏng ROI định lượng cho **Hệ thống Y tế Vinmec** trên **Vita Dream**, được xây dựng mới hoàn toàn từ đầu và nối mạch trực tiếp từ bằng chứng thực đo Day 1 đến Day 4.
 
-## Đường dẫn nộp bài
-- **Trang trực tuyến (GitHub Pages):** `https://lesongthao.github.io/day5-sell-dream-vinbrand/`
-- **Tệp Workflow mẫu nhập vào Vita Dream:** `https://lesongthao.github.io/day5-sell-dream-vinbrand/vinfast_pilot_workflow.json`
+## Nội dung bàn giao
 
-## Cấu trúc nội dung 4 tab
-1. **Chọn thương hiệu:** Ma trận 5 thương hiệu Vingroup chọn **VinFast** làm mũi nhọn, ghép nối nỗi đau với tính năng có sẵn trên Dream và 4 phản đối lớn nhất kèm bằng chứng Day 2 đến Day 4.
-2. **Chốt Pilot 30 ngày:** Bản đồ 4 nhóm ra quyết định, lộ trình triển khai 4 tuần cho chiến dịch VF 3/VF 5 và 4 cổng nghiệm thu bắt buộc để chuyển sang hợp đồng năm.
-3. **Quay lại và Mở rộng:** 4 vòng khóa giữ chân hằng tuần, thang mở rộng 4 sóng trong 12 tháng (`25.000` lên `240.000` credit/tháng) và 5 hạng mục nâng cấp sản phẩm từ kết quả kiểm toán Day 2.
-4. **Mô phỏng ROI và Workflow:** Bộ kéo tham số ước tính credit/chi phí theo đơn giá thực đo Day 2 (`300 cr` Seedream 5.5, `1.000 cr` Veo 3.1 Lite, `12,8 cr` Eleven v4) và bản xem trước đồ thị `vinfast_pilot_workflow.json` gồm 10 node chuẩn `pam.workflow` v1.
+1. **Cầu nối bằng chứng Day 1 đến Day 4 (`vinmec_gtm/upstream_bridge.py`):** Đọc trực tiếp hợp đồng định lượng từ Cocoon Day 1 (`314 cr` chạy sống, `12` quy tắc Luật 75/2025/QH15), Day 2 (`10/10` giả thuyết, `4/4` Probe `167 cr`), Day 3 (`Judge V2 Kappa = 1,000`, `p = 0,001`) và Day 4 (tiết kiệm `95,82%` chi phí sửa lỗi, trần cầu dao `120 cr`).
+2. **Ma trận chọn thương hiệu Vingroup (`vinmec_gtm/brand_matrix.py`):** Chấm điểm 5 thương hiệu (`Vinmec`, `Vinhomes`, `Vincom Retail`, `Xanh SM`, `VinFast`) theo 5 tiêu chí trọng số; **Hệ thống Y tế Vinmec** xếp hạng nhất (`94,75/100`) nhờ nhu cầu kiểm định pháp lý y khoa nghiêm ngặt nhất (Luật 75/2025/QH15 và Luật Khám chữa bệnh 15/2023/QH15) trên mạng lưới 9 bệnh viện và 4 phòng khám chuẩn JCI.
+3. **Kế hoạch Pilot 30 ngày và giữ chân (`vinmec_gtm/pilot_playbook.py`):** Bản đồ 4 nhóm ra quyết định (Marketing, Pháp chế JCI, Hội đồng Y khoa, CNTT), lộ trình 4 tuần tại Vinmec Times City (Tim mạch, Sản phụ khoa, Nhi khoa), 4 cổng nghiệm thu bắt buộc, 4 vòng khóa giữ chân hằng tuần và 5 hạng mục nâng cấp sản phẩm Dream rút từ kiểm toán Day 2.
+4. **Động cơ ROI và lộ trình 4 sóng 12 tháng (`vinmec_gtm/roi_engine.py`):** Tính trực tiếp bằng đơn giá credit thực đo Day 1 đến Day 4 (`1 cr` cổng pháp lý, `17 cr` sửa cục bộ, `30 cr` Node Viết, `88 cr` Agent, `300 cr` Seedream 5.5, `11 cr` Eleven v4), mô phỏng mở rộng từ `1` cơ sở (60 ấn phẩm/tháng) lên toàn mạng lưới `13` cơ sở (1.235 ấn phẩm/tháng ở Sóng 4).
+5. **Đồ thị Pilot chuẩn `pam.workflow` v1 (`assets/day5/vinmec-day5-pilot-workflow.json`):** 9 bước / 8 cạnh, 0 lỗi kiểm định tĩnh (đạt cả validator cục bộ lẫn validator chuẩn Day 2), sẵn sàng nạp kiểm chứng trên `dream.vita.day`.
+6. **Hợp đồng chuyển giao Day 6 (`data/day5/day5_gtm_contract.json`)** và ứng dụng web tương tác 4 tab (`web/`).
 
-## Chỉnh sửa nhanh và tự cập nhật lên đúng đường dẫn đã nộp
-1. Mở [day5Data.ts](web/src/data/day5Data.ts) để cập nhật số liệu, lập luận, kịch bản Pilot hoặc lộ trình mở rộng.
-2. Chạy kiểm thử build cục bộ:
-   ```powershell
-   cd web
-   npm ci
-   npm run build
-   ```
-3. Đẩy lên nhánh `main` để GitHub Actions tự cập nhật trang trực tuyến:
-   ```powershell
-   git add .
-   git commit -m "Update Day 5 pitch content"
-   git push
-   ```
+## Kiểm thử và đóng gói cục bộ
 
-## Dòng tóm tắt nộp bài gợi ý (mục Comments)
-`Picked VinFast as the wedge brand to localize VF 3/VF 5 campaigns across 63 provinces: structured a 30-day Pilot with 4 quantitative exit gates grounded in Day 2-4 Vita Dream telemetry, 4 behavioral retention loops, a 12-month 4-wave expansion ladder (25k to 240k credits/month), an interactive ROI simulator, and an importable pam.workflow v1 JSON.`
+```powershell
+python -X utf8 -B -m vinmec_gtm.build_artifacts
+python -X utf8 -B -m pytest -v
+cd web
+npm ci
+npm run build
+```

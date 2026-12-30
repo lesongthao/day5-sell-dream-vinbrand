@@ -1,0 +1,31 @@
+{
+  "schema": "day5-vinmec-gtm-contract/v1",
+  "day": 5,
+  "ui_style_code": "kit-07-mantine-v9-teal",
+  "selected_brand_id": "vinmec",
+  "selected_brand_name": "Hệ thống Y tế Vinmec",
+  "brand_weighted_score": 94.75,
+  "upstream_source_mode": "LIVE_DAY1_TO_DAY4_CONTRACTS",
+  "pilot_summary": {
+    "hospital": "Vinmec Times City",
+    "specialties": [
+      "Tim mạch",
+      "Sản phụ khoa",
+      "Nhi khoa"
+    ],
+    "monthly_assets": 60,
+    "monthly_credits": 12018.2,
+    "workflow_credit_saving_pct": 43.52,
+    "sla_reduction_pct": 73.3
+  },
+  "expansion_year1": {
+    "wave1_monthly_credits": 11085.2,
+    "wave4_monthly_credits": 281249.6,
+    "total_facilities_wave4": 13,
+    "wave4_monthly_assets": 1235
+  },
+  "workflow_file": "assets/day5/vinmec-day5-pilot-workflow.json",
+  "downstream_handoff": {
+    "day6_viral_loop": "Cung cấp ngữ cảnh mạng lưới 9 bệnh viện và 4 phòng khám Vinmec kèm nhu cầu duyệt chéo giữa Marketing, Pháp chế JCI và Bác sĩ chuyên khoa làm bài toán mở rộng lan truyền tự nhiên trong Day 6."
+  }
+}
